@@ -1,0 +1,130 @@
+{
+  "home": {
+    "title": "REAL SPACE",
+    "paragraphs": [
+      "Many interesting material properties can be understood and predicted by computation involving a solution of the electronic structure problem. The combination of new algorithms applied to high performance computing platforms promises a number of potential advances in the understanding of the theory of complex materials and in the analysis of new experimental work on advanced materials. Yet, solution of the electronic structure problem remains computationally challenging when the system of interest contains a large number of atoms.",
+      "Real-space numerical electronic structure methods are mathematically robust, accurate and ideally suited for contemporary massively parallel computational resources. Real space methods have successfully been applied to both ground state and excited state properties, especially for localized systems such as nanoscale clusters. New algorithms have been developed to optimize solutions to eigenvalue problems and expedite or circumvent the computation of empty states in excited state computations."
+    ],
+    "hero_image": "assets/images/math_image-copy.png",
+    "sponsors": [
+      {
+        "name": "Oden Institute for Computational Engineering and Sciences",
+        "url": "https://www.oden.utexas.edu",
+        "image": "assets/images/logos/oden-logo.png"
+      },
+      {
+        "name": "Center for Computational Materials",
+        "url": "",
+        "image": "assets/images/logos/ccm_logo.png"
+      },
+      {
+        "name": "The University of Texas at Austin",
+        "url": "https://www.utexas.edu",
+        "image": "assets/images/logos/utlogo.png"
+      }
+    ]
+  },
+  "downloads": {
+    "parsec": {
+      "logo": "assets/images/logos/parsec_logo_2.png",
+      "intro": "PARSEC is made available to the community free of charge, under the GNU General Public License. Please be aware that this code comes as is. We make no warranty with respect to any bugs and we cannot respond to help requests. See our user’s guide for help. Legal issues are covered by the General Public License. Use of the L-BFGS package, part of PARSEC, is also subject to conditions of use.",
+      "version_note": "Version of the code (PARSEC 1.4) can be downloaded. A user’s guide is available.",
+      "citations": [
+        "J. R. Chelikowsky, N. Troullier, and Y. Saad, Finite-difference pseudo potential method: Electronic structure calculations without a basis, Phys. Rev. Lett. 72, 1240 (1994).",
+        "J. R. Chelikowsky, The pseudopotential-density functional method applied to nanostructures, J. of Phys. D 33, R33 (2000).",
+        "L. Kronik, A. Makmal, M.L. Tiago, M.M.G. Alemany, M. Jain, X. Huang, Y. Saad, and J.R. Chelikowsky, PARSEC-the pseudopotential algorithm for real-space electronic structure calculations: Recent Advances and novel applications to nano-structures, physica status solidi (b) 243, 1063 (2006).",
+        "Y. Saad, J.R. Chelikowsky and S.M. Shontz, Numerical methods for electronic structure calculations of materials, SIAM Rev. 52, 3 (2010)."
+      ],
+      "links": {
+        "github": "https://github.com/PARSEC-real-space-code/PARSEC",
+        "gitlab": "https://gitlab.com/real-space/parsec",
+        "user_guide": "https://gitlab.com/real-space/parsec/-/blob/master/doc/guide.pdf",
+        "gpl": "https://www.gnu.org/licenses/gpl-3.0.html"
+      }
+    },
+    "nanogw": {
+      "logo": "assets/images/logos/nanogw_logo.svg",
+      "intro": "The first version of NanoGW, originally named RGWBS, was developed by Murilo Tiago and James R. Chelikowsky between 2004 and 2009. Linda Hung, Serdar Ogut and Weiwei Gao recently updated this code. Weiwei Gao implemented a symmetry-adapted interpolative separable density fitting method to drastically speed up the evaluation of kernel matrix elements in the calculations performed with NanoGW.",
+      "capabilities": [
+        "Linear-response time-dependent density functional theory (by solving Casida equation)",
+        "Full-frequency GW calculation with or without LDA vertex function (does not support spin-orbit coupling)",
+        "Construct and solve Bethe-Salpeter equation"
+      ],
+      "notes": [
+        "This package has been tested thoroughly and optimized for molecules and nanoclusters. NanoGW is well suited for small-size (less than 30 atoms) molecules or clusters. This package can also deal with crystalline systems.",
+        "NanoGW has been implemented on a few Linux/Unix machines, including NERSC Cori, TACC Stampede2, and personal computers that run Ubuntu or Mac OS. The code handles molecules with a few minutes and reasonable accuracy on personal computers with a 2-core/4-thread intel processor."
+      ],
+      "required_input": "The package requires wave functions and Kohn-Sham energies calculated with PARSEC as input. Support is provided for the plane-wave based package PARATEC. NanoGW converts the plane-wave based wave functions to real-space based wave functions.",
+      "citations": [
+        "Tiago, Murilo L. and Chelikowsky, James R, \"Optical excitations in organic molecules, clusters, and defects studied by first-principles Green’s function methods,\" Phys. Rev. B 73, 205334 (2006).",
+        "Gao, Weiwei and Chelikowsky, James R., \"Accelerating Time-Dependent Density Functional Theory and GW Calculations for Molecules and Nanoclusters with Symmetry Adapted Interpolative Separable Density Fitting,\" J. Chem. Theory and Comp. 16, 2216 (2020)."
+      ],
+      "links": {
+        "github": "https://github.com/PARSEC-real-space-code/NanoGW"
+      }
+    }
+  },
+  "pseudopotentials": {
+    "description": "PARSEC requires pseudopotential input files. We recommend the norm-conserving pseudopotentials designed by Prof. J. L. Martins.",
+    "martins_url": "http://bohr.inesc-mn.pt/~jlm/pseudo.html",
+    "library_note": "Download links for the updated PARSEC pseudopotential library will be posted here soon.",
+    "library_url": ""
+  },
+  "books": {
+    "title": "Introductory Quantum Mechanics with MatLab for Atoms, Molecules, Clusters and Nanocrystals",
+    "cover_image": "assets/images/book-cover.jpg",
+    "amazon_tagline": "This book offers a unique approach to grasping the concepts of quantum theory with a focus on atoms, clusters, and crystals.",
+    "amazon_paragraphs": [
+      "Quantum theory of atoms and molecules is vitally important in molecular physics, materials science, nanoscience, solid state physics and many related fields. Introductory Quantum Mechanics with MATLAB is designed to be an accessible guide to quantum theory and its applications. The textbook uses the popular MATLAB programming language for the analytical and numerical solution of quantum mechanical problems, with a particular focus on clusters and assemblies of atoms.",
+      "The textbook is written by a noted researcher and expert on the topic who introduces density functional theory, variational calculus and other practice-proven methods for the solution of quantum-mechanical problems. This important guide:"
+    ],
+    "amazon_bullets": [
+      "Presents the material in a didactical manner to help students grasp the concepts and applications of quantum theory",
+      "Covers a wealth of cutting-edge topics such as clusters, nanocrystals, transitions and organic molecules",
+      "Offers MATLAB codes to solve real-life quantum mechanical problems"
+    ],
+    "amazon_closing": "Written for master’s and PhD students in physics, chemistry, material science, and engineering sciences, Introductory Quantum Mechanics with MATLAB contains an accessible approach to understanding the concepts of quantum theory applied to atoms, clusters, and crystals.",
+    "other_books": [
+      "Electronic Structure and Optical Properties of Semiconductors (Springer Series in Solid-State Sciences) by Marvin L. Cohen and James R. Chelikowsky",
+      "Quantum Theory of Real Materials (The Springer International Series in Engineering and Computer Science) by James R. Chelikowsky and Steven G. Louie",
+      "The Optical Properties of Materials: Volume 579 (MRS Proceedings), Editors: Eric L. Shirley, James R. Chelikowsky, Steven G. Louie and Gerard Martinez",
+      "Electronic Materials: A New Era in Materials Science, Editors: James R. Chelikowsky and Alfonso Franciosi."
+    ],
+    "approach_note": "This book uses a real space approach and Matlab as a basis for computation.",
+    "amazon_url": "https://www.amazon.com/Introductory-Quantum-Mechanics-MATLAB-Nanocrystals/dp/3527409262/ref=sr_1_1?dchild=1&keywords=chelikowsky&qid=1590694172&sr=8-1",
+    "code_url": "https://github.com/jchelikowsky/Matlab_Real_Space",
+    "code_note": "A real space code for computing properties of clusters and molecules is available on GitHub. This code contains preloaded pseudopotentials and grid parameters. Only the atomic species and coordinates need be uploaded."
+  },
+  "acknowledgements": {
+    "intro": "This is a short list of people who have contributed to PARSEC (if you feel someone is missing, please accept our apologies and send us an e-mail):",
+    "contributors": [
+      "A. Stathopoulos : mathematical subroutines",
+      "H. Kim : core correction, multipole expansion",
+      "I. Vasiliev : Polarizability, asymptotically-corrected functionals",
+      "M. Jain and L. Kronik : GGA, generalized Broyden mixer, “cleaning” of the source code, efficiency improvements, and added functions",
+      "K. Wu : improvements in iterative diagonalizer and Hartree solver",
+      "R. Burdick : major rewrite and improvement of multipole expansion",
+      "M. Alemany and M. Jain : periodic boundary conditions, parallel implementation",
+      "M. Alemany and E. Lorin : ARPACK solver",
+      "A. Makmal (Weizmann Institute): dynamical memory allocation",
+      "M. Tiago : symmetry operations, user’s guide",
+      "D. Naveh (Weizmann Institute): Spin-orbit coupling, non-collinear magnetism",
+      "A. Natan (Weizmann Institute): general 3d and 2d periodic boundary conditions",
+      "S. Kummel (Bayreuth University): Exact exchange, optimized effective potential"
+    ],
+    "other_contributors": [
+      "C. Pickard: ESDF package",
+      "J. Nocedal: L-BFGS package",
+      "J. L. Martins: periodic-system subroutines",
+      "K. Burke: EASYPBE, exchange-correlation package"
+    ],
+    "history_note": "Early work on this project was initiated at the University of Minnesota by Yousef Saad and Jim Chelikowsky. Subsequent work was done by many people!",
+    "research_supported_by": [
+      "Institute for Computational Engineering and Sciences",
+      "National Science Foundation",
+      "US Department of Energy",
+      "Welch Foundation"
+    ],
+    "image": "assets/images/acknowledgements-thumb.jpg"
+  }
+}

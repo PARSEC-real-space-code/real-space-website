@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Jim Chelikowsky",
+    "affiliation": "Oden Institute, Departments of Physics, Chemical Engineering and Chemistry, University of Texas at Austin",
+    "homepage": "https://tesla.oden.utexas.edu",
+    "image": "assets/images/developers/Chelikowsky_cropped-copy-1.jpeg"
+  },
+  {
+    "name": "Anil Damle",
+    "affiliation": "Department of Computer Science, Cornell University",
+    "homepage": "https://www.cs.cornell.edu/~damle/",
+    "image": "assets/images/developers/Anil_Damle_2016_square.jpg"
+  },
+  {
+    "name": "Robert DiStasio",
+    "affiliation": "Department of Chemistry and Chemical Biology, Cornell University",
+    "homepage": "https://chemistry.cornell.edu/robert-distasio-jr",
+    "image": "assets/images/developers/Robert_DiStasio_2020.jpg"
+  },
+  {
+    "name": "Manish Jain",
+    "affiliation": "Department of Physics, Indian Institute of Science, Bangalore",
+    "homepage": "http://www.physics.iisc.ernet.in/~mjain/",
+    "image": "assets/images/developers/IMG_20200208_143056__01.jpg"
+  },
+  {
+    "name": "Leeor Kronik",
+    "affiliation": "Department of Materials and Interfaces, Weizmann Institute of Science, Rehovoth",
+    "homepage": "http://www.weizmann.ac.il/materials/Leeor/",
+    "image": "assets/images/developers/Leeor_Kronik-1.png"
+  },
+  {
+    "name": "Stephan Kümmel",
+    "affiliation": "Department of Physics, Universität Bayreuth",
+    "homepage": "http://www.tp4.uni-bayreuth.de/en/",
+    "image": "assets/images/developers/StephanKummel.jpg"
+  },
+  {
+    "name": "Amir Natan",
+    "affiliation": "Department of Physical Electronics, Tel-Aviv University, Ramat-Aviv",
+    "homepage": "http://www.eng.tau.ac.il/~amirn/",
+    "image": "assets/images/developers/Amir.png"
+  },
+  {
+    "name": "Jin Qian",
+    "affiliation": "Chemical Sciences Division, Lawrence Berkeley National Laboratory",
+    "homepage": "https://qiangrouppage.lbl.gov/people",
+    "image": "assets/images/developers/Qian_Picture-1.jpg"
+  },
+  {
+    "name": "Andrew Rappe",
+    "affiliation": "Department of Chemistry, University of Pennsylvania",
+    "homepage": "https://web.sas.upenn.edu/rappegroup/",
+    "image": "assets/images/developers/AMRappe_photo.jpg"
+  },
+  {
+    "name": "Yousef Saad",
+    "affiliation": "Department of Computer Science and Engineering, University of Minnesota",
+    "homepage": "https://www.cs.umn.edu/~saad",
+    "image": "assets/images/developers/Yousef_Saad.jpg"
+  }
+]

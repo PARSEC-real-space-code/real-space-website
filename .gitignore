@@ -1,0 +1,5 @@
+dist/
+assets/pseudopotentials/
+__pycache__/
+*.pyc
+.DS_Store
