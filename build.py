@@ -438,7 +438,6 @@ def layout(
       </div>
       <div class="footer-bottom">
         <span>Real-Space Electronic Structure Group &mdash; real-space.org</span>
-        <span>Static archive hosted on GitHub Pages</span>
       </div>
     </div>
   </footer>
@@ -652,7 +651,7 @@ def build_publications(publications: list[dict]) -> str:
 
     return layout(
         title="Publications",
-        description="Publications and BibTeX archive for PARSEC and real-space electronic structure calculations.",
+        description="Publications and BibTeX entries for PARSEC and real-space electronic structure calculations.",
         active="publications",
         prefix="..",
         body_html=body,
