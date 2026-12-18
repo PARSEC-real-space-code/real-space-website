@@ -464,11 +464,6 @@ def build_home(pages: dict, pub_count: int) -> str:
       <div class="container">
         <h1>Welcome to PARSEC</h1>
         <p>A real-space electronic structure code</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="./downloads/">Download PARSEC &amp; NanoGW</a>
-          <a class="btn btn-secondary" href="./pseudopotentials/">Pseudopotentials</a>
-          <a class="btn btn-secondary" href="./publications/">Publications ({pub_count})</a>
-        </div>
       </div>
     </section>
 
@@ -490,26 +485,48 @@ def build_home(pages: dict, pub_count: int) -> str:
         <h2 class="section-title">Explore Real-Space</h2>
         <div class="title-accent"></div>
         <div class="card-grid">
-          <article class="card">
-            <h3>Software Packages</h3>
+          <a class="card card-link" href="./downloads/">
+            <div class="card-head">
+              <h3>Software Packages</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
             <p>Download PARSEC (real-space DFT) and NanoGW (TDDFT, GW, and Bethe-Salpeter calculations) under open-source licensing.</p>
-            <a href="./downloads/">Go to Downloads &rarr;</a>
-          </article>
-          <article class="card">
-            <h3>Pseudopotential Library</h3>
+          </a>
+          <a class="card card-link" href="./pseudopotentials/">
+            <div class="card-head">
+              <h3>Pseudopotential Library</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
             <p>Norm-conserving Martins pseudopotentials for PARSEC (updated library undergoing testing).</p>
-            <a href="./pseudopotentials/">View Pseudopotentials &rarr;</a>
-          </article>
-          <article class="card">
-            <h3>Publications</h3>
+          </a>
+          <a class="card card-link" href="./publications/">
+            <div class="card-head">
+              <h3>Publications</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
             <p>Browse and search {pub_count} peer-reviewed publications with instant BibTeX export.</p>
-            <a href="./publications/">Search {pub_count} Papers &rarr;</a>
-          </article>
-          <article class="card">
-            <h3>Developers &amp; Books</h3>
-            <p>Meet the core developers behind PARSEC &amp; NanoGW, view contributors, and explore MATLAB real-space textbooks.</p>
-            <a href="./developers/">View Developers &rarr;</a>
-          </article>
+          </a>
+          <a class="card card-link" href="./developers/">
+            <div class="card-head">
+              <h3>Developers</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Meet the core researchers and developers behind PARSEC and real-space electronic structure software.</p>
+          </a>
+          <a class="card card-link" href="./books/">
+            <div class="card-head">
+              <h3>Books</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Explore textbooks on real-space quantum mechanics with MATLAB codes and related monographs.</p>
+          </a>
+          <a class="card card-link" href="./acknowledgements/">
+            <div class="card-head">
+              <h3>Acknowledgements</h3>
+              <span class="card-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>View PARSEC contributors, third-party numerical packages, and supporting research funding agencies.</p>
+          </a>
         </div>
       </div>
     </section>
