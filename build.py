@@ -901,7 +901,7 @@ def build_books(pages: dict) -> str:
               </ul>
               <p><em>{esc(b['amazon_closing'])}</em></p>
               <p><strong>{esc(b['approach_note'])}</strong></p>
-              <p><strong>Downloadable Code:</strong> {esc(b['code_note'])} <a href="{esc(b['code_url'])}" target="_blank" rel="noopener noreferrer">Download from GitHub &rarr;</a></p>
+              <p><strong>Downloadable Code:</strong> {esc(b['code_note'])}</p>
             </div>
           </div>
         </div>
