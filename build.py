@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for real-space.org using Python 3 standard library only."""
 
+import hashlib
 import html
 import json
 import re
@@ -149,6 +150,11 @@ PERIODIC_TABLE = [
 
 def esc(val: object) -> str:
     return html.escape(str(val), quote=True)
+
+
+def asset_version(path: Path) -> str:
+    """Return a short content hash for cache-busting static asset URLs."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
 def rel_path(prefix: str, target: str) -> str:
@@ -374,6 +380,9 @@ def layout(
     prefix: str,
     body_html: str,
 ) -> str:
+    css_ver = asset_version(SRC_DIR / "styles.css")
+    js_ver = asset_version(SRC_DIR / "site.js")
+
     nav_links = []
     for key, label, target in NAV_ITEMS:
         cls = ' class="active"' if key == active else ""
@@ -388,7 +397,7 @@ def layout(
   <title>{esc(title)} | Real-Space</title>
   <meta name="description" content="{esc(description)}" />
   <link rel="icon" type="image/png" href="{esc(prefix)}/assets/images/logos/favicon.png" />
-  <link rel="stylesheet" href="{esc(prefix)}/assets/styles.css" />
+  <link rel="stylesheet" href="{esc(prefix)}/assets/styles.css?v={css_ver}" />
 </head>
 <body>
   <header class="site-header">
@@ -441,7 +450,7 @@ def layout(
       </div>
     </div>
   </footer>
-  <script src="{esc(prefix)}/assets/site.js" defer></script>
+  <script src="{esc(prefix)}/assets/site.js?v={js_ver}" defer></script>
 </body>
 </html>
 """
