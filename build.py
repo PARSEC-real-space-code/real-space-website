@@ -830,11 +830,9 @@ def build_pseudopotentials(pages: dict) -> str:
         header_sub = "Norm-conserving Martins pseudopotentials formatted for PARSEC."
 
     cells_html = []
-    testing_elements = []
     for z, sym, name, row, col in PERIODIC_TABLE:
         style = f'style="grid-row:{row};grid-column:{col};"'
         if 1 <= z <= 94:
-            testing_elements.append((z, sym, name))
             if library_url:
                 cells_html.append(
                     f'<a class="pt-cell available" {style} href="{esc(library_url)}" target="_blank" rel="noopener noreferrer" '
@@ -865,25 +863,6 @@ def build_pseudopotentials(pages: dict) -> str:
 
     cells_html.append('<div class="pt-gap" style="grid-row:8;"></div>')
 
-    # Alphabetical list for easy mobile / filtered access
-    list_items = []
-    for _, sym, el_name in sorted(testing_elements, key=lambda item: item[1]):
-        if library_url:
-            list_items.append(
-                f'<a class="pt-list-item" href="{esc(library_url)}" target="_blank" rel="noopener noreferrer" '
-                f'data-symbol="{esc(sym)}" data-name="{esc(el_name)}">'
-                f'<span><strong>{esc(sym)}</strong> &mdash; {esc(el_name)}</span>'
-                f'<span style="color:var(--text-muted);font-size:0.8rem;">Link</span>'
-                f"</a>"
-            )
-        else:
-            list_items.append(
-                f'<div class="pt-list-item" data-symbol="{esc(sym)}" data-name="{esc(el_name)}">'
-                f'<span><strong>{esc(sym)}</strong> &mdash; {esc(el_name)}</span>'
-                f'<span style="color:var(--text-muted);font-size:0.8rem;">Coming soon</span>'
-                f"</div>"
-            )
-
     body = f"""    <section class="page-header">
       <div class="container">
         <h1>Pseudopotentials</h1>
@@ -903,18 +882,11 @@ def build_pseudopotentials(pages: dict) -> str:
 
         <div class="pt-controls">
           <input id="pp-search" type="search" placeholder="Filter element by symbol or name (e.g. Si, Silicon)..." aria-label="Filter pseudopotential elements" />
-          <button id="pp-toggle-list" type="button" class="btn btn-secondary btn-sm">Show Alphabetical List</button>
         </div>
 
-        <div id="pp-grid-wrap" class="pt-scroll">
+        <div class="pt-scroll">
           <div class="pt-grid" role="region" aria-label="Periodic Table of Elements">
             {"".join(cells_html)}
-          </div>
-        </div>
-
-        <div id="pp-list-wrap" hidden>
-          <div class="pt-list-grid">
-            {"".join(list_items)}
           </div>
         </div>
       </div>

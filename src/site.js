@@ -83,13 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Pseudopotentials search & list view toggle
+  // Pseudopotentials search
   const ppSearch = document.getElementById("pp-search");
-  const ppToggle = document.getElementById("pp-toggle-list");
-  const ppGridWrap = document.getElementById("pp-grid-wrap");
-  const ppListWrap = document.getElementById("pp-list-wrap");
   const ppCells = Array.from(document.querySelectorAll(".pt-cell[data-symbol]"));
-  const ppListItems = Array.from(document.querySelectorAll(".pt-list-item"));
 
   if (ppSearch && ppCells.length > 0) {
     ppSearch.addEventListener("input", () => {
@@ -105,19 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
         cell.classList.toggle("matched", hit);
         cell.classList.toggle("dimmed", !hit);
       }
-      for (const item of ppListItems) {
-        const sym = (item.dataset.symbol || "").toLowerCase();
-        const name = (item.dataset.name || "").toLowerCase();
-        item.hidden = Boolean(q) && !(sym.startsWith(q) || name.includes(q));
-      }
-    });
-  }
-
-  if (ppToggle && ppGridWrap && ppListWrap) {
-    ppToggle.addEventListener("click", () => {
-      const showList = ppListWrap.hidden;
-      ppListWrap.hidden = !showList;
-      ppToggle.textContent = showList ? "Hide Alphabetical List" : "Show Alphabetical List";
     });
   }
 });

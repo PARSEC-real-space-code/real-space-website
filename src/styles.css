@@ -616,11 +616,6 @@ main {
 
 /* Interactive Periodic Table */
 .pt-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: space-between;
   margin-bottom: 1rem;
 }
 
@@ -629,7 +624,8 @@ main {
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.95rem;
-  min-width: 240px;
+  width: 100%;
+  max-width: 420px;
 }
 
 .pt-scroll {
@@ -734,31 +730,6 @@ main {
 .pt-gap {
   grid-column: 1 / -1;
   height: 10px;
-}
-
-.pt-list-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-}
-
-.pt-list-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.88rem;
-  color: var(--navy);
-}
-
-.pt-list-item:hover {
-  border-color: var(--brand-orange);
-  color: var(--brand-orange);
-  text-decoration: none;
 }
 
 /* Books */
