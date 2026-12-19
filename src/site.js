@@ -44,33 +44,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("click", async (ev) => {
       const toggleBtn = ev.target.closest("[data-bib-toggle]");
-      if (toggleBtn) {
-        const targetId = toggleBtn.getAttribute("data-bib-toggle");
-        const box = document.getElementById(targetId);
-        if (box) {
-          const nowHidden = !box.hidden;
-          box.hidden = nowHidden;
-          toggleBtn.textContent = nowHidden ? "Show BibTeX" : "Hide BibTeX";
-          toggleBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
-        }
+      if (!toggleBtn) return;
+
+      const targetId = toggleBtn.getAttribute("data-bib-toggle");
+      const box = document.getElementById(targetId);
+      if (!box) return;
+
+      if (toggleBtn._copyTimer) {
+        clearTimeout(toggleBtn._copyTimer);
+        toggleBtn._copyTimer = null;
+      }
+
+      const nowHidden = !box.hidden;
+      box.hidden = nowHidden;
+      toggleBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
+
+      if (nowHidden) {
+        toggleBtn.textContent = "BibTeX";
         return;
       }
 
-      const copyBtn = ev.target.closest("[data-bib-copy]");
-      if (copyBtn) {
-        const targetId = copyBtn.getAttribute("data-bib-copy");
-        const pre = document.querySelector(`#${targetId} pre`);
-        if (pre && navigator.clipboard) {
-          try {
-            await navigator.clipboard.writeText(pre.textContent || "");
-            const orig = copyBtn.textContent;
-            copyBtn.textContent = "Copied!";
-            setTimeout(() => {
-              copyBtn.textContent = orig;
+      toggleBtn.textContent = "Hide BibTeX";
+      const pre = box.querySelector("pre");
+      if (pre && navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || "");
+          if (!box.hidden) {
+            toggleBtn.textContent = "Copied!";
+            toggleBtn._copyTimer = setTimeout(() => {
+              toggleBtn._copyTimer = null;
+              toggleBtn.textContent = box.hidden ? "BibTeX" : "Hide BibTeX";
             }, 1500);
-          } catch (_) {
-            // Ignore clipboard errors in restricted contexts
           }
+        } catch (_) {
+          // Ignore clipboard errors in restricted contexts
         }
       }
     });

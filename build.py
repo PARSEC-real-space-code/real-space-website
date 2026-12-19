@@ -164,13 +164,30 @@ def rel_path(prefix: str, target: str) -> str:
     return f"{prefix}/{target}"
 
 
+def _parse_author_chunk(chunk: str) -> list[str]:
+    """Parse one author chunk into 'First Last' names (handling 'Last, First' or comma lists)."""
+    parts = [p.strip() for p in chunk.split(",") if p.strip()]
+    if len(parts) == 2 and "." not in parts[0] and len(parts[0].split()) == 1:
+        return [f"{parts[1]} {parts[0]}"]
+    return parts
+
+
 def format_authors(raw: str) -> str:
-    """Convert BibTeX 'and' separators into clean comma-separated list for display."""
-    if " and " in raw and "," not in raw:
-        parts = [p.strip() for p in re.split(r"\s+and\s+", raw) if p.strip()]
-        if len(parts) > 1:
-            return ", ".join(parts)
-    return raw
+    """Format BibTeX author strings as 'A', 'A and B', or 'A, B, and C'."""
+    text = raw.strip()
+    if not text:
+        return ""
+    authors: list[str] = []
+    for chunk in re.split(r",?\s+and\s+", text):
+        if chunk.strip():
+            authors.extend(_parse_author_chunk(chunk))
+    if not authors:
+        return text
+    if len(authors) == 1:
+        return authors[0]
+    if len(authors) == 2:
+        return f"{authors[0]} and {authors[1]}"
+    return f"{', '.join(authors[:-1])}, and {authors[-1]}"
 
 
 _PUB_TYPE_LABELS = {
@@ -271,23 +288,30 @@ def _parse_bib_fields(body: str) -> dict[str, str]:
     return fields
 
 
-def _format_venue(fields: dict[str, str], year: int | None) -> str:
-    """Build a human-readable citation venue string from BibTeX fields."""
+def _format_venue(fields: dict[str, str], year: int | None) -> tuple[str, str]:
+    """Build PRL-style citation venue: 'Journal <strong>vol</strong>, first_page (year)'."""
     container = fields.get("journal") or fields.get("booktitle") or fields.get("publisher") or ""
-    parts: list[str] = []
+    volume = fields.get("volume", "").strip()
+    raw_pages = fields.get("pages", "").strip()
+    first_page = re.split(r"[-–—]+", raw_pages, maxsplit=1)[0].strip() if raw_pages else ""
+    yr_str = str(year) if year is not None else fields.get("year", "").strip()
+
+    text_head = " ".join(p for p in (container, volume) if p)
+    html_head_parts = []
     if container:
-        parts.append(f"In: {container}")
-    if fields.get("volume"):
-        parts.append(f"vol. {fields['volume']}")
-    if fields.get("number"):
-        parts.append(f"no. {fields['number']}")
-    if fields.get("pages"):
-        parts.append(f"pp. {fields['pages']}")
-    if year is not None:
-        parts.append(str(year))
-    elif fields.get("year"):
-        parts.append(fields["year"])
-    return ", ".join(parts) + "." if parts else ""
+        html_head_parts.append(esc(container))
+    if volume:
+        html_head_parts.append(f"<strong>{esc(volume)}</strong>")
+    html_head = " ".join(html_head_parts)
+
+    venue_text = f"{text_head}, {first_page}" if (text_head and first_page) else (text_head or first_page)
+    venue_html = f"{html_head}, {esc(first_page)}" if (html_head and first_page) else (html_head or esc(first_page))
+
+    if yr_str:
+        venue_text = f"{venue_text} ({yr_str})" if venue_text else f"({yr_str})"
+        venue_html = f"{venue_html} ({esc(yr_str)})" if venue_html else f"({esc(yr_str)})"
+
+    return venue_text, venue_html
 
 
 def parse_bibtex_file(path: Path) -> list[dict]:
@@ -344,7 +368,7 @@ def parse_bibtex_file(path: Path) -> list[dict]:
             url = doi_val if doi_val.startswith("http") else f"https://doi.org/{doi_val}"
 
         clean_fields = {k: _clean_bib_value(v) for k, v in fields.items()}
-        venue = _format_venue(clean_fields, year)
+        venue, venue_html = _format_venue(clean_fields, year)
 
         base_id = re.sub(r"[^A-Za-z0-9_-]+", "_", cite_key).strip("_") or f"pub_{len(entries) + 1}"
         pub_id = base_id
@@ -361,6 +385,7 @@ def parse_bibtex_file(path: Path) -> list[dict]:
                 "authors": authors,
                 "pub_type": _PUB_TYPE_LABELS.get(entry_type, "Publication"),
                 "venue": venue,
+                "venue_html": venue_html,
                 "year": year,
                 "url": url,
                 "bibtex": raw_entry,
@@ -608,9 +633,16 @@ def build_publications(publications: list[dict]) -> str:
     year_opts = ['<option value="">All Years</option>'] + [
         f'<option value="{y}">{y}</option>' for y in years
     ]
-    type_opts = ['<option value="">All Types</option>'] + [
-        f'<option value="{esc(t)}">{esc(t)}</option>' for t in types
-    ]
+    type_filter_html = ""
+    if len(types) > 1:
+        type_opts = ['<option value="">All Types</option>'] + [
+            f'<option value="{esc(t)}">{esc(t)}</option>' for t in types
+        ]
+        type_filter_html = (
+            '\n          <select id="pub-type" aria-label="Filter by publication type">\n'
+            f'            {"".join(type_opts)}\n'
+            "          </select>"
+        )
 
     items_html = []
     for p in publications:
@@ -632,16 +664,11 @@ def build_publications(publications: list[dict]) -> str:
 
         items_html.append(
             f"""        <article class="pub-item" data-year="{esc(p.get('year') or '')}" data-type="{esc(p['pub_type'])}" data-search="{esc(search_blob)}">
-          <div class="pub-meta-top">
-            <span class="badge badge-navy">{esc(p.get('year') or 'N/A')}</span>
-            <span class="badge">{esc(p['pub_type'])}</span>
-          </div>
           <h2 class="pub-title">{esc(p['title'])}</h2>
           <p class="pub-authors">{esc(disp_authors)}</p>
-          <p class="pub-venue">{esc(p['venue'])}</p>
+          <p class="pub-venue">{p['venue_html']}</p>
           <div class="pub-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-bib-toggle="{esc(bib_id)}" aria-expanded="false">Show BibTeX</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-bib-copy="{esc(bib_id)}">Copy BibTeX</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-bib-toggle="{esc(bib_id)}" aria-expanded="false">BibTeX</button>
             {url_btn}
           </div>
           <div class="bib-box" id="{esc(bib_id)}" hidden>
@@ -662,10 +689,7 @@ def build_publications(publications: list[dict]) -> str:
           <input id="pub-search" type="search" placeholder="Search title, author, journal, or year..." aria-label="Search publications" />
           <select id="pub-year" aria-label="Filter by year">
             {"".join(year_opts)}
-          </select>
-          <select id="pub-type" aria-label="Filter by publication type">
-            {"".join(type_opts)}
-          </select>
+          </select>{type_filter_html}
           <a class="btn btn-primary btn-sm" href="../assets/publications.bib" download="real-space-publications.bib">Download All (.bib)</a>
         </div>
         <div class="pub-count" id="pub-count">Showing {len(publications)} of {len(publications)} publications</div>
