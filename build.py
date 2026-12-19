@@ -190,6 +190,40 @@ def format_authors(raw: str) -> str:
     return f"{', '.join(authors[:-1])}, and {authors[-1]}"
 
 
+def format_title_html(raw_title: str) -> str:
+    """Render simple BibTeX inline math subscripts/superscripts as safe HTML."""
+    collapsed = re.sub(r"\s+", " ", raw_title).strip()
+    tokens = re.split(r"(\$[^$]+\$)", collapsed)
+    out: list[str] = []
+    sub_sup_re = re.compile(r"([_^])(?:\{([^}]+)\}|([A-Za-z0-9+\-]))")
+
+    for tok in tokens:
+        if not tok:
+            continue
+        if tok.startswith("$") and tok.endswith("$") and len(tok) >= 3:
+            inner = tok[1:-1]
+            if "\\" in inner:
+                out.append(esc(inner.replace("{", "").replace("}", "")))
+                continue
+            pos = 0
+            parts: list[str] = []
+            for m in sub_sup_re.finditer(inner):
+                if m.start() > pos:
+                    lit = inner[pos : m.start()].replace("{", "").replace("}", "")
+                    parts.append(esc(lit))
+                tag = "sub" if m.group(1) == "_" else "sup"
+                val = m.group(2) if m.group(2) is not None else m.group(3)
+                parts.append(f"<{tag}>{esc(val)}</{tag}>")
+                pos = m.end()
+            if pos < len(inner):
+                lit = inner[pos:].replace("{", "").replace("}", "")
+                parts.append(esc(lit))
+            out.append("".join(parts))
+        else:
+            out.append(esc(tok.replace("{", "").replace("}", "")))
+    return "".join(out)
+
+
 _PUB_TYPE_LABELS = {
     "article": "Journal Article",
     "inproceedings": "Conference Paper",
@@ -357,7 +391,9 @@ def parse_bibtex_file(path: Path) -> list[dict]:
         cite_key = inner[:comma_idx].strip()
         fields = _parse_bib_fields(inner[comma_idx + 1 :])
 
-        title = _clean_bib_value(fields.get("title", ""))
+        raw_title = re.sub(r"\s+", " ", fields.get("title", "")).strip()
+        title = _clean_bib_value(raw_title)
+        title_html = format_title_html(raw_title)
         authors = _clean_bib_value(fields.get("author", ""))
         yr_m = re.search(r"\b(\d{4})\b", fields.get("year", "") or fields.get("date", ""))
         year = int(yr_m.group(1)) if yr_m else None
@@ -382,6 +418,7 @@ def parse_bibtex_file(path: Path) -> list[dict]:
             {
                 "id": pub_id,
                 "title": title,
+                "title_html": title_html,
                 "authors": authors,
                 "pub_type": _PUB_TYPE_LABELS.get(entry_type, "Publication"),
                 "venue": venue,
@@ -650,6 +687,7 @@ def build_publications(publications: list[dict]) -> str:
         search_blob = " ".join(
             [
                 p["title"],
+                re.sub(r"[$_]", "", p["title"]),
                 p["authors"],
                 disp_authors,
                 p["venue"],
@@ -664,7 +702,7 @@ def build_publications(publications: list[dict]) -> str:
 
         items_html.append(
             f"""        <article class="pub-item" data-year="{esc(p.get('year') or '')}" data-type="{esc(p['pub_type'])}" data-search="{esc(search_blob)}">
-          <h2 class="pub-title">{esc(p['title'])}</h2>
+          <h2 class="pub-title">{p['title_html']}</h2>
           <p class="pub-authors">{esc(disp_authors)}</p>
           <p class="pub-venue">{p['venue_html']}</p>
           <div class="pub-actions">
