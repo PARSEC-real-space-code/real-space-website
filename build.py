@@ -759,7 +759,7 @@ def build_downloads(pages: dict) -> str:
     body = f"""    <section class="page-header">
       <div class="container">
         <h1>Downloads</h1>
-        <p>Open-source software packages developed by the Real-Space group: PARSEC and NanoGW.</p>
+        <p>Open-source real-space electronic structure software: PARSEC and NanoGW.</p>
       </div>
     </section>
     <section class="section">
@@ -770,9 +770,7 @@ def build_downloads(pages: dict) -> str:
           <p>{esc(parsec['version_note'])}</p>
           <div class="hero-actions" style="margin:1.25rem 0 1.5rem;">
             <a class="btn btn-primary" href="{esc(parsec['links']['github'])}" target="_blank" rel="noopener noreferrer">PARSEC on GitHub</a>
-            <a class="btn btn-secondary" href="{esc(parsec['links']['gitlab'])}" target="_blank" rel="noopener noreferrer">PARSEC v1.4 (GitLab)</a>
-            <a class="btn btn-secondary" href="{esc(parsec['links']['user_guide'])}" target="_blank" rel="noopener noreferrer">User&rsquo;s Guide (PDF)</a>
-            <a class="btn btn-secondary" href="{esc(parsec['links']['gpl'])}" target="_blank" rel="noopener noreferrer">GNU GPL License</a>
+            <a class="btn btn-secondary" href="{esc(parsec['links']['user_guide'])}" target="_blank" rel="noopener noreferrer">Documentation</a>
           </div>
           <h3 style="color:var(--navy);margin-bottom:0.5rem;">How to Cite PARSEC</h3>
           <p style="margin-bottom:0.5rem;">If you publish work using our code, please cite some of the following articles:</p>
@@ -785,6 +783,10 @@ def build_downloads(pages: dict) -> str:
         <article class="software-card">
           <img class="software-logo" src="../{esc(nanogw['logo'])}" alt="NanoGW logo" />
           <p>{esc(nanogw['intro'])}</p>
+          <div class="hero-actions" style="margin:1.25rem 0 1.5rem;">
+            <a class="btn btn-primary" href="{esc(nanogw['links']['github'])}" target="_blank" rel="noopener noreferrer">NanoGW on GitHub</a>
+            <a class="btn btn-secondary" href="{esc(nanogw['links']['manual'])}" target="_blank" rel="noopener noreferrer">Documentation</a>
+          </div>
           <h3 style="color:var(--navy);margin-bottom:0.5rem;">What NanoGW Can Do</h3>
           <p style="margin-bottom:0.5rem;">This package can perform the following calculations:</p>
           <ol class="citation-list">
@@ -795,12 +797,9 @@ def build_downloads(pages: dict) -> str:
           <p>{esc(nanogw['required_input'])}</p>
           <h3 style="color:var(--navy);margin-bottom:0.5rem;">How to Cite NanoGW</h3>
           <p style="margin-bottom:0.5rem;">If you find NanoGW useful and use it for your publication, please cite:</p>
-          <ol class="citation-list">
+          <ol class="citation-list" style="margin-bottom:0;">
             {nanogw_cites}
           </ol>
-          <div class="hero-actions" style="margin-top:1.25rem;">
-            <a class="btn btn-primary" href="{esc(nanogw['links']['github'])}" target="_blank" rel="noopener noreferrer">NanoGW on GitHub</a>
-          </div>
         </article>
       </div>
     </section>"""

@@ -32,14 +32,12 @@
       "citations": [
         "J. R. Chelikowsky, N. Troullier, and Y. Saad, Finite-difference pseudo potential method: Electronic structure calculations without a basis, Phys. Rev. Lett. 72, 1240 (1994).",
         "J. R. Chelikowsky, The pseudopotential-density functional method applied to nanostructures, J. of Phys. D 33, R33 (2000).",
-        "L. Kronik, A. Makmal, M.L. Tiago, M.M.G. Alemany, M. Jain, X. Huang, Y. Saad, and J.R. Chelikowsky, PARSEC-the pseudopotential algorithm for real-space electronic structure calculations: Recent Advances and novel applications to nano-structures, physica status solidi (b) 243, 1063 (2006).",
-        "Y. Saad, J.R. Chelikowsky and S.M. Shontz, Numerical methods for electronic structure calculations of materials, SIAM Rev. 52, 3 (2010)."
+        "L. Kronik, A. Makmal, M. L. Tiago, M. M. G. Alemany, M. Jain, X. Huang, Y. Saad, and J. R. Chelikowsky, PARSEC-the pseudopotential algorithm for real-space electronic structure calculations: Recent Advances and novel applications to nano-structures, physica status solidi (b) 243, 1063 (2006).",
+        "Y. Saad, J. R. Chelikowsky, and S. M. Shontz, Numerical methods for electronic structure calculations of materials, SIAM Rev. 52, 3 (2010)."
       ],
       "links": {
         "github": "https://github.com/PARSEC-real-space-code/PARSEC",
-        "gitlab": "https://gitlab.com/real-space/parsec",
-        "user_guide": "https://gitlab.com/real-space/parsec/-/blob/master/doc/guide.pdf",
-        "gpl": "https://www.gnu.org/licenses/gpl-3.0.html"
+        "user_guide": "https://github.com/PARSEC-real-space-code/PARSEC/blob/main/doc/guide.pdf"
       }
     },
     "nanogw": {
@@ -52,15 +50,16 @@
       ],
       "notes": [
         "This package has been tested thoroughly and optimized for molecules and nanoclusters. NanoGW is well suited for small-size (less than 30 atoms) molecules or clusters. This package can also deal with crystalline systems.",
-        "NanoGW has been implemented on a few Linux/Unix machines, including NERSC Cori, TACC Stampede2, and personal computers that run Ubuntu or Mac OS. The code handles molecules with a few minutes and reasonable accuracy on personal computers with a 2-core/4-thread intel processor."
+        "NanoGW has been implemented on a few Linux/Unix machines, including NERSC Cori, TACC Stampede2, and personal computers that run Ubuntu or Mac OS. The code handles molecules within a few minutes and reasonable accuracy on personal computers with a 2-core/4-thread Intel processor."
       ],
       "required_input": "The package requires wave functions and Kohn-Sham energies calculated with PARSEC as input. Support is provided for the plane-wave based package PARATEC. NanoGW converts the plane-wave based wave functions to real-space based wave functions.",
       "citations": [
-        "Tiago, Murilo L. and Chelikowsky, James R, \"Optical excitations in organic molecules, clusters, and defects studied by first-principles Green’s function methods,\" Phys. Rev. B 73, 205334 (2006).",
-        "Gao, Weiwei and Chelikowsky, James R., \"Accelerating Time-Dependent Density Functional Theory and GW Calculations for Molecules and Nanoclusters with Symmetry Adapted Interpolative Separable Density Fitting,\" J. Chem. Theory and Comp. 16, 2216 (2020)."
+        "M. L. Tiago and J. R. Chelikowsky, Optical excitations in organic molecules, clusters, and defects studied by first-principles Green’s function methods, Phys. Rev. B 73, 205334 (2006).",
+        "W. Gao and J. R. Chelikowsky, Accelerating Time-Dependent Density Functional Theory and GW Calculations for Molecules and Nanoclusters with Symmetry Adapted Interpolative Separable Density Fitting, J. Chem. Theory Comput. 16, 2216 (2020)."
       ],
       "links": {
-        "github": "https://github.com/PARSEC-real-space-code/NanoGW"
+        "github": "https://github.com/PARSEC-real-space-code/NanoGW",
+        "manual": "https://github.com/PARSEC-real-space-code/NanoGW/blob/main/manual.pdf"
       }
     }
   },
