@@ -568,7 +568,7 @@ def build_home(pages: dict, pub_count: int) -> str:
               <h3>Pseudopotential Library</h3>
               <span class="card-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <p>Norm-conserving Martins pseudopotentials for PARSEC (updated library undergoing testing).</p>
+            <p>Norm-conserving Troullier-Martins pseudopotentials for PARSEC (updated library undergoing testing).</p>
           </a>
           <a class="card card-link" href="./publications/">
             <div class="card-head">
@@ -582,14 +582,14 @@ def build_home(pages: dict, pub_count: int) -> str:
               <h3>Developers</h3>
               <span class="card-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <p>Meet the core researchers and developers behind PARSEC and real-space electronic structure software.</p>
+            <p>Meet the core researchers and developers advancing PARSEC and real-space electronic structure methods.</p>
           </a>
           <a class="card card-link" href="./books/">
             <div class="card-head">
               <h3>Books</h3>
               <span class="card-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <p>Explore textbooks on real-space quantum mechanics with MATLAB codes and related monographs.</p>
+            <p>Explore textbooks on real-space quantum mechanics with MATLAB codes and related books.</p>
           </a>
           <a class="card card-link" href="./acknowledgements/">
             <div class="card-head">
@@ -638,7 +638,7 @@ def build_developers(developers: list[dict]) -> str:
     body = f"""    <section class="page-header">
       <div class="container">
         <h1>Developers</h1>
-        <p>Core researchers and developers of PARSEC and real-space electronic structure software.</p>
+        <p>Core researchers and developers advancing PARSEC and real-space electronic structure methods.</p>
       </div>
     </section>
     <section class="section">
@@ -718,7 +718,7 @@ def build_publications(publications: list[dict]) -> str:
     body = f"""    <section class="page-header">
       <div class="container">
         <h1>Publications</h1>
-        <p>Peer-reviewed publications using and developing PARSEC, NanoGW, and real-space methods.</p>
+        <p>Publications on PARSEC, NanoGW, and real-space electronic structure methods.</p>
       </div>
     </section>
     <section class="section">
@@ -821,12 +821,12 @@ def build_pseudopotentials(pages: dict) -> str:
         card_status = f"""          <div class="hero-actions" style="margin-top:1rem;">
             <a class="btn btn-primary btn-sm" href="{esc(library_url)}" target="_blank" rel="noopener noreferrer">Access Pseudopotential Library</a>
           </div>"""
-        header_sub = "Norm-conserving Martins pseudopotential library formatted directly for PARSEC (94 elements)."
+        header_sub = "Norm-conserving Troullier-Martins pseudopotential library formatted directly for PARSEC (94 elements)."
     else:
         card_status = """          <div style="margin-top:0.85rem;">
             <span class="badge">Under Testing &mdash; Link Coming Soon</span>
           </div>"""
-        header_sub = "Norm-conserving Martins pseudopotentials formatted for PARSEC."
+        header_sub = "Norm-conserving Troullier-Martins pseudopotentials formatted for PARSEC."
 
     cells_html = []
     for z, sym, name, row, col in PERIODIC_TABLE:
@@ -872,8 +872,7 @@ def build_pseudopotentials(pages: dict) -> str:
       <div class="container">
         <div class="card" style="margin-bottom:1.75rem;">
           <p style="color:var(--text);margin-bottom:0.75rem;">
-            {esc(pp_info["description"])} Details of his construction method can be found
-            <a href="{esc(pp_info["martins_url"])}" target="_blank" rel="noopener noreferrer">here</a>.
+            {esc(pp_info["description"])} <a href="{esc(pp_info["paper_url"])}" target="_blank" rel="noopener noreferrer">Troullier-Martins pseudopotentials</a>. Prof. J. L. Martins&rsquo;s pseudopotential code is available on <a href="{esc(pp_info["martins_url"])}" target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
           <p style="color:var(--text);margin-bottom:0;">{esc(pp_info["library_note"])}</p>
 {card_status}
@@ -909,7 +908,7 @@ def build_books(pages: dict) -> str:
     body = f"""    <section class="page-header page-header-books">
       <div class="container">
         <h1>Books</h1>
-        <p>Textbooks and monographs on real-space quantum mechanics and electronic structure.</p>
+        <p>Books on real-space quantum mechanics and electronic structure.</p>
       </div>
     </section>
     <section class="section">
@@ -950,7 +949,7 @@ def build_books(pages: dict) -> str:
 
     return layout(
         title="Books",
-        description="Introductory Quantum Mechanics with MatLab and related electronic structure books.",
+        description="Introductory Quantum Mechanics with MATLAB and related electronic structure books.",
         active="books",
         prefix="..",
         body_html=body,

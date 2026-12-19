@@ -64,13 +64,14 @@
     }
   },
   "pseudopotentials": {
-    "description": "PARSEC requires pseudopotential input files. We recommend the norm-conserving pseudopotentials designed by Prof. J. L. Martins.",
-    "martins_url": "http://bohr.inesc-mn.pt/~jlm/pseudo.html",
+    "description": "PARSEC requires pseudopotential input files. We recommend norm-conserving",
+    "paper_url": "https://doi.org/10.1103/PhysRevB.43.1993",
+    "martins_url": "https://github.com/jlm785/pseudopotential",
     "library_note": "Download links for the updated PARSEC pseudopotential library will be posted here soon.",
     "library_url": ""
   },
   "books": {
-    "title": "Introductory Quantum Mechanics with MatLab for Atoms, Molecules, Clusters and Nanocrystals",
+    "title": "Introductory Quantum Mechanics with MATLAB for Atoms, Molecules, Clusters and Nanocrystals",
     "cover_image": "assets/images/book-cover.jpg",
     "amazon_tagline": "This book offers a unique approach to grasping the concepts of quantum theory with a focus on atoms, clusters, and crystals.",
     "amazon_paragraphs": [
@@ -87,9 +88,9 @@
       "Electronic Structure and Optical Properties of Semiconductors (Springer Series in Solid-State Sciences) by Marvin L. Cohen and James R. Chelikowsky",
       "Quantum Theory of Real Materials (The Springer International Series in Engineering and Computer Science) by James R. Chelikowsky and Steven G. Louie",
       "The Optical Properties of Materials: Volume 579 (MRS Proceedings), Editors: Eric L. Shirley, James R. Chelikowsky, Steven G. Louie and Gerard Martinez",
-      "Electronic Materials: A New Era in Materials Science, Editors: James R. Chelikowsky and Alfonso Franciosi."
+      "Electronic Materials: A New Era in Materials Science, Editors: James R. Chelikowsky and Alfonso Franciosi"
     ],
-    "approach_note": "This book uses a real space approach and Matlab as a basis for computation.",
+    "approach_note": "This book uses a real space approach and MATLAB as a basis for computation.",
     "amazon_url": "https://www.amazon.com/Introductory-Quantum-Mechanics-MATLAB-Nanocrystals/dp/3527409262/ref=sr_1_1?dchild=1&keywords=chelikowsky&qid=1590694172&sr=8-1",
     "code_url": "https://github.com/jchelikowsky/Matlab_Real_Space",
     "code_note": "A real space code for computing properties of clusters and molecules is available on GitHub. This code contains preloaded pseudopotentials and grid parameters. Only the atomic species and coordinates need be uploaded."
@@ -97,19 +98,19 @@
   "acknowledgements": {
     "intro": "This is a short list of people who have contributed to PARSEC (if you feel someone is missing, please accept our apologies and send us an e-mail):",
     "contributors": [
-      "A. Stathopoulos : mathematical subroutines",
-      "H. Kim : core correction, multipole expansion",
-      "I. Vasiliev : Polarizability, asymptotically-corrected functionals",
-      "M. Jain and L. Kronik : GGA, generalized Broyden mixer, “cleaning” of the source code, efficiency improvements, and added functions",
-      "K. Wu : improvements in iterative diagonalizer and Hartree solver",
-      "R. Burdick : major rewrite and improvement of multipole expansion",
-      "M. Alemany and M. Jain : periodic boundary conditions, parallel implementation",
-      "M. Alemany and E. Lorin : ARPACK solver",
+      "A. Stathopoulos: mathematical subroutines",
+      "H. Kim: core correction, multipole expansion",
+      "I. Vasiliev: polarizability, asymptotically-corrected functionals",
+      "M. Jain and L. Kronik: GGA, generalized Broyden mixer, “cleaning” of the source code, efficiency improvements, and added functions",
+      "K. Wu: improvements in iterative diagonalizer and Hartree solver",
+      "R. Burdick: major rewrite and improvement of multipole expansion",
+      "M. Alemany and M. Jain: periodic boundary conditions, parallel implementation",
+      "M. Alemany and E. Lorin: ARPACK solver",
       "A. Makmal (Weizmann Institute): dynamical memory allocation",
-      "M. Tiago : symmetry operations, user’s guide",
-      "D. Naveh (Weizmann Institute): Spin-orbit coupling, non-collinear magnetism",
+      "M. Tiago: symmetry operations, user’s guide",
+      "D. Naveh (Weizmann Institute): spin-orbit coupling, non-collinear magnetism",
       "A. Natan (Weizmann Institute): general 3d and 2d periodic boundary conditions",
-      "S. Kummel (Bayreuth University): Exact exchange, optimized effective potential"
+      "S. Kümmel (Bayreuth University): exact exchange, optimized effective potential"
     ],
     "other_contributors": [
       "C. Pickard: ESDF package",
